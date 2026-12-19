@@ -1,0 +1,36 @@
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+
+# browser profiles and caches
+scripts/.pw-profile*/
+scripts/.gtfs/
+scripts/sweep_cache/
+scripts/streeteasy_pages/
+scripts/zillow_pages/
+scripts/*.json
+scripts/*_debug_*.html
+scripts/*.csv.tmp
+
+# Sweep and notebook output: scraped listing data and your search history. Keep it out of a public repo.
+scripts/feb_sweep_*.csv
+scripts/listings_*
+scripts/seen_listings.csv
+scripts/zillow_matches_*.csv
+scripts/ranked_*.csv
+scripts/se_status_*.csv
+scripts/z_status_*.csv
+scripts/time_on_market.csv
+# how long each step took (dates and times of your runs)
+scripts/run_times.csv
+scripts/page_times.csv
+
+# Personal data. Delete these lines only if this repo stays private.
+# profile.md
+# pipeline.md
+# pipeline.csv
+# listings/*.md
+# !listings/_TEMPLATE.md
