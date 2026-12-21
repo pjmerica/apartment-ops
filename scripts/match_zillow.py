@@ -31,13 +31,13 @@ SUFFIX = {'street': 'st', 'st': 'st', 'avenue': 'ave', 'ave': 'ave', 'av': 'ave'
           'ter': 'ter', 'parkway': 'pkwy', 'pkwy': 'pkwy', 'court': 'ct', 'ct': 'ct', 'square': 'sq', 'sq': 'sq', 'plaza': 'plz',
           'plz': 'plz', 'way': 'way', 'loop': 'loop', 'row': 'row'}
 DIRECTION = {'east': 'e', 'west': 'w', 'north': 'n', 'south': 's', 'e': 'e', 'w': 'w', 'n': 'n', 's': 's'}
-# 11/30: StreetEasy writes some units as 'FLAT-506' (1787 Madison Avenue FLAT-506 = Zillow's APT 506 was missed)
+# 11/30: StreetEasy writes some units as 'FLAT-506' (a StreetEasy 'FLAT-506' = Zillow's 'APT 506' was missed)
 UNIT = re.compile(r'\s+(?:#\s*|(?:apt|apartment|unit|ste|suite|rm|room|flat)\.?[\s-]+#?\s*)([\w/-]+)\s*$', re.I)
 UNIT_WORD = re.compile(r'^(?:flat|apt|apartment|unit)(?=\d)')    # '#FLAT-506' -> 'flat506' -> '506'
 
 
 def norm_addr(s):
-    """'21 Essex Street #5' / '21 Essex St APT 5, New York, NY 10002' -> ('21', 'essex st', '5'); None if no house number."""
+    """'123 Example Street #5' / '123 Example St APT 5, New York, NY 10002' -> ('123', 'example st', '5'); None if no house number."""
     s = (s or '').split(',')[0].strip().lower()
     m = re.match(r'(\d+(?:-\d+)?[a-z]?)\s+(.+)', s)
     if not m:

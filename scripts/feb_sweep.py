@@ -143,7 +143,7 @@ def concession(text, gross):
         return 0, gross                          # "12 months free" style noise: ignore rather than zero the rent
     n = int(n) if n == int(n) else n
     if stated_gross(text, gross):
-        return n, gross                          # 12/16: the ad's price is already net of the free months (1889 Atlantic was discounted twice)
+        return n, gross                          # 12/16: the ad's price is already net of the free months (one unit was discounted twice)
     t = TERM.search(text)
     term = int(t.group(1)) if t else 12          # 3 months free on a 15-month lease is 12/15 of the rent, not 9/12
     return n, round(gross * (term - n) / term)
@@ -919,7 +919,7 @@ def nooklyn(max_net=3200, gross_cap=3800):
         net, gross, c = net_of(L)
         beds, sqft = L.get('bedrooms') or 0, L.get('square_feet')
         boro = zip_borough(L.get('zip_code') or '') or se_borough((L.get('neighborhood') or {}).get('name', ''))
-        # address_line_one is sometimes the whole address ('261 Grand Concourse, Bronx, NY 10451'): keep the street part
+        # address_line_one is sometimes the whole address ('123 Example Ave, Bronx, NY 10451'): keep the street part
         street = (L.get('address_line_one') or (L.get('short_address') or '').split(' - ')[0]).split(',')[0].rstrip('.').strip()
         unit = L.get('unit') or ''
         avail = L.get('date_available')
@@ -1304,7 +1304,7 @@ SE_BOROUGH = {'fort-greene': 'Brooklyn', 'clinton-hill': 'Brooklyn', 'boerum-hil
 
 def se_borough(hood, link=''):
     """StreetEasy mixes featured listings from other hoods into a search, so take the borough from the card's hood.
-    11/30: the building slug in the link names the borough when it isn't Manhattan ('414-gerard-avenue-bronx'), and an
+    11/30: the building slug in the link names the borough when it isn't Manhattan ('123-example-avenue-bronx'), and an
     unknown hood used to default to Manhattan, so a Mott Haven (Bronx) listing was labeled 'Mott Haven, Manhattan'."""
     b = re.search(r'/building/[^/]*-(bronx|brooklyn|staten_island)/', link or '')
     if b:
@@ -1313,7 +1313,7 @@ def se_borough(hood, link=''):
                  r'fordham|kingsbridge|riverdale|tremont|belmont|soundview|throgs|pelham|wakefield|norwood', hood, re.I):
         return 'Bronx'
     slug = hood.lower().replace(' ', '-').replace("'", '')
-    # 12/09: 'Stuyvesant Heights' (The Hartby, 788 Willoughby Ave: link 'the-hartby/526' names no borough) fell to Manhattan
+    # 12/09: 'Stuyvesant Heights' (a building whose link names no borough) fell to Manhattan
     return SE_BOROUGH.get(slug) or ('Brooklyn' if re.search(r'brooklyn|williamsburg|bedford|stuyvesant heights|bushwick|coney|crown|'
                                                             r'flatbush|gowanus|red hook|sunset|bay ridge|greenpoint|park slope|prospect|'
                                                             r'cobble|carroll|boerum|fort greene|clinton hill|dumbo|ocean hill|'
@@ -1481,8 +1481,8 @@ def addr_point(q):
     return _addr_cache[q]
 
 
-# Craigslist map pins are approximate. 11/23 example: the City College 1BR's pin sat near 141st, but the building is
-# 612 W 138th, which is 3 min faster and a commute grade better. When the post's map address has a house number,
+# Craigslist map pins are approximate. 11/23 example: a Harlem 1BR's pin sat three blocks from the building, and the
+# building itself was 3 min faster and a commute grade better. When the post's map address has a house number,
 # geocode it near the pin (GeoSearch focus.point) and use it if the number matches and it's within ~1 km of the pin.
 CL_STREET = re.compile(r"^\s*(\d+[A-Za-z]?)\s+(?:near\s+)?((?:[NSEW]\.?\s|North |South |East |West )?[\w' .-]{1,40}?"
                        r"(?:Street|St|Avenue|Ave|Place|Pl|Road|Rd|Boulevard|Blvd|Broadway|Drive|Dr|Parkway|Pkwy|Terrace|Lane|Court|Ct)\b)", re.I)

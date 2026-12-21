@@ -1,7 +1,7 @@
 """Openigloo tenant ratings per building: a FLAG ONLY. the user (2026-12-06): "include openigloo ratings as a flag. Do not put it
 into scoring yet." Nothing in score_new.py / rescore.py reads it for a grade.
 
-    python scripts/igloo.py "570 Nostrand Ave, Brooklyn, NY"     # one-off lookups
+    python scripts/igloo.py "<street address>, Brooklyn, NY"     # one-off lookups
     python scripts/igloo.py --pipeline [--dry]                    # add / refresh the Openigloo note on every Active lead
 
 Openigloo keys buildings by NYC BIN + BBL, the same ids building_check.locate() gets from GeoSearch. Its site reads

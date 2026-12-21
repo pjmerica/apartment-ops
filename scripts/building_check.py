@@ -1,6 +1,6 @@
 """Building background check from NYC Open Data — free, no key, no bot walls.
 
-    python scripts/building_check.py "1430 Fulton St, Brooklyn" "90 Washington St, Manhattan"
+    python scripts/building_check.py "<street address>, Brooklyn" "<street address>, Manhattan"
 
 Per address (GeoSearch -> BIN/BBL), it pulls:
   - HPD housing-code violations: OPEN by class (C = immediately hazardous, B = hazardous, A = non-hazardous),
@@ -37,16 +37,16 @@ def _get(dataset, **params):
 
 
 # NYC gives a new building with no BIN yet a borough placeholder BIN (1000000 .. 5000000). Querying by it pools every such
-# building in the borough: on 12/06 2258 Fulton and 1832 Fulton (Brooklyn) both came back "RED, 684 open class C, 13 units",
-# and 261 Grand Concourse (Bronx) "RED, 348 open C". For those, look the lot up by BBL instead.
+# building in the borough: on 12/06 two new Brooklyn buildings both came back "RED, 684 open class C, 13 units",
+# and a new Bronx one "RED, 348 open C". For those, look the lot up by BBL instead.
 PLACEHOLDER_BIN = {'1000000', '2000000', '3000000', '4000000', '5000000'}
 
 
 @functools.lru_cache(maxsize=None)          # the building check and the Openigloo lookup ask for the same address
 def locate(q, near=None):
     """address -> (label, bin, bbl) via NYC GeoSearch; None if it isn't a confident street-address match.
-    near=(lat, lon): a listing's map pin — take the closest candidate within 400 m, so a Craigslist '90 Washington St'
-    with no borough can't land on the wrong borough's building."""
+    near=(lat, lon): a listing's map pin — take the closest candidate within 400 m, so a Craigslist address with no borough
+    (Washington St, say, is in both Manhattan and Brooklyn) can't land on the wrong borough's building."""
     url = f"https://geosearch.planninglabs.nyc/v2/search?size={5 if near else 1}&text=" + urllib.parse.quote(q)
     cands = []
     for f in json.load(urllib.request.urlopen(url, timeout=20))['features']:

@@ -5,7 +5,7 @@
     python scripts/zillow_status.py --list       # only print which pages it would open
 
 Zillow blocks automated browsers, so this uses the Chrome window from the notebook's cell 1 (port 9222), at the same pace: one page
-every 12-20 s, the user clears any Press & Hold himself, and it stops after 3 checks in a row. Not being in today's search proves nothing:
+every 12-20 s, the user clears any Press & Hold themselves, and it stops after 3 checks in a row. Not being in today's search proves nothing:
 the search is newest first and stops at listings from an earlier run. So this opens the listing itself.
 
 The wording (OFF, UP) was checked on the first run's real pages on 2026-12-19. A page that says "Off market" gets a flag in the lead's

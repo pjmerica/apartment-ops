@@ -26,7 +26,7 @@ is, the answer is used like any other.
 The text of every page is kept in streeteasy_pages/checked/, and time_on_market.py runs at the end to add the new dates.
 
 It needs the Chrome window from the StreetEasy notebook's cell 1 (port 9222), signed in. Same pace and rules as the notebook:
-one page every 12-20 s, it waits for the user to clear any Press & Hold himself, and stops after 3 checks in a row.
+one page every 12-20 s, it waits for the user to clear any Press & Hold themselves, and stops after 3 checks in a row.
 A lead that today's search or cell 5 already showed is not opened again. Results: scripts/se_status_<mmdd>.csv (saved after
 every page, so a re-run carries on).
 """

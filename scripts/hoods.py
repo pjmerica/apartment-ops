@@ -21,8 +21,8 @@ API = 'https://geosearch.planninglabs.nyc/v2/'
 GOOD = re.compile(r"[A-Za-z][A-Za-z'./ -]+, (?:Manhattan|Brooklyn|Queens|Bronx|Staten Island)")
 
 
-# GeoSearch's planning areas are coarse: it calls most of Astoria "Long Island City" (33rd St & Broadway 11/23, the Astoria
-# rent-stabilized post 11/26). So when a Craigslist / Listings Project / Airbnb title names exactly one neighborhood in the
+# GeoSearch's planning areas are coarse: it calls most of Astoria "Long Island City" (two Astoria
+# listings, 11/23 and 11/26). So when a Craigslist / Listings Project / Airbnb title names exactly one neighborhood in the
 # looked-up borough, that name wins. Keyword-stuffed titles ("BUSHWICK Ridgewood Bed-Stuy") name several and are skipped.
 TITLE_HOODS = {
     'Brooklyn': {'Brooklyn Heights': r'brooklyn heights', 'Cobble Hill': r'cobble hill', 'Carroll Gardens': r'carroll gardens',
@@ -41,7 +41,7 @@ TITLE_HOODS = {
 }
 
 
-# GeoSearch names that aren't what anyone calls the place (Sterling St & Empire Blvd came back "Prospect", 11/26)
+# GeoSearch names that aren't what anyone calls the place (a Brooklyn intersection came back "Prospect", 11/26)
 ALIAS = {'Prospect, Brooklyn': 'Prospect Lefferts Gardens, Brooklyn',
          'Cypres Hills, Brooklyn': 'Cypress Hills, Brooklyn'}      # 12/19: NYC GeoSearch's own misspelling
 
@@ -139,7 +139,7 @@ def lookup(latlon, addr, cache):
 
 
 def street_address(r):
-    """'21 Essex Street #5' / '160 East Broadway Lower East Side, Manhattan ...' -> a geocodable address, else ''."""
+    """'123 Example Street #5' / '456 East Broadway Lower East Side, Manhattan ...' -> a geocodable address, else ''."""
     name = re.sub(r'^\d+(?:\.\d+)? (?:MONTHS?|MONTH MIN)[^$]*\$[\d,]+/mo\s*', '', r['Address / Name'])
     m = re.match(r'(\d+[\w-]*\s+(?:[NSEW]\.?\s|North |South |East |West )?[\w\' .-]{2,40}?'
                  r'(?:Street|St|Avenue|Ave|Boulevard|Blvd|Place|Pl|Road|Rd|Broadway|Bowery|Drive|Dr|Lane|Terrace|Parkway|Pkwy|Court|Ct|Way)\b)',

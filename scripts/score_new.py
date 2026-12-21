@@ -68,7 +68,7 @@ for f in sorted(list(S.glob('listings_streeteasy_*.csv')) + list(S.glob('listing
 zmatch = {}
 for f in sorted(S.glob('zillow_matches_*.csv'), key=lambda f: f.stat().st_mtime):
     zmatch.update({r['zillow_link']: r for r in csv.DictReader(open(f, encoding='utf-8'))})
-# 12/06: a feed can list many identical units in one building (Nooklyn: 15+ x 261 Grand Concourse 1BR at $2,683). One lead per
+# 12/06: a feed can list many identical units in one building (Nooklyn: 15+ identical 1BRs in one Bronx building). One lead per
 # source + building + size + net rent. The sibling units are NOT dropped: they're listed with links in the lead's name, notes
 # and detail file, and a later sweep treats them as part of that lead instead of re-adding them.
 _street = lambda name: re.sub(r'\s*#.*$', '', name).strip().lower()
